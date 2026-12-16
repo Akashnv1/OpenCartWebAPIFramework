@@ -4,7 +4,7 @@ test('basic auth test', async({request})=>{
     let username='admin';
     let password='admin';
 
-    let credenatials=Buffer.from(`${username}:${password}`).toString('base64');
+    let credenatials=Buffer.from(`${username}:${password}`).toString('base64');// converts the string into a Node.js Buffer (binary data representation).
     let response=await request.get('https://the-internet.herokuapp.com/basic_auth', {
         headers:{
             Authorization:`Basic ${credenatials}`
